@@ -5,6 +5,7 @@ import { tratadorErros } from './api/middlewares/error.middleware';
 import { estoqueRoutes } from './api/routes/estoque.routes';
 import { unidadeRoutes } from './api/routes/unidade.routes';
 import { produtoRoutes } from './api/routes/produto.routes';
+import { pedidoRoutes } from './api/routes/pedido.routes';
 
 const app = express();
 
@@ -28,6 +29,7 @@ app.use(authRoutes);
 app.use(unidadeRoutes);
 app.use(produtoRoutes);
 app.use(estoqueRoutes);
+app.use(pedidoRoutes);
 
 // Middleware global de erros (SEMPRE após todas as rotas)
 app.use(tratadorErros);
