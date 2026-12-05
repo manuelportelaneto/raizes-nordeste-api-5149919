@@ -64,7 +64,7 @@ export class EstoqueController {
                     const baixoEstoque = quantidade > 0 && quantidade <= 10;
 
                     return {
-                        produtoid: e.produtoId,
+                        produtoId: e.produtoId,
                         nome: e.produto.nome,
                         preco: e.produto.preco,
                         categoria: e.produto.categoria,

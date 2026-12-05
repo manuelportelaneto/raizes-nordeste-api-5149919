@@ -11,10 +11,10 @@ async function main() {
     await prisma.pagamento.deleteMany();
     await prisma.itemPedido.deleteMany();
     await prisma.pedido.deleteMany();
-    await prisma.produto.deleteMany();
-    await prisma.usuario.deleteMany();
-    await prisma.unidade.deleteMany();
     await prisma.estoqueUnidade.deleteMany();
+    await prisma.produto.deleteMany();
+    await prisma.unidade.deleteMany();
+    await prisma.usuario.deleteMany();
 
     // 1. Criar Usuários com senhas hasheadas (Bcrypt) e conformidade LGPD
     const salt = await bcrypt.genSalt(10);
@@ -47,7 +47,7 @@ async function main() {
     const cliente = await prisma.usuario.create({
         data: {
             nome: "Cliente",
-            email: "[EMAIL_ADDRESS]",
+            email: "cliente@raizes.com",
             senhaHash: senhaHashCliente,
             perfil: "CLIENTE",
             consentimentoLGPD: true,

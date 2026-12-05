@@ -27,7 +27,7 @@ export function autenticarToken(req: Request, res: Response, next: NextFunction)
             timestamp: new Date().toISOString(),
             status: 401,
             error: 'Unauthorized',
-            message: 'Token não fornecido'
+            mensagem: 'Token não fornecido'
         });
     }
 
@@ -38,7 +38,7 @@ export function autenticarToken(req: Request, res: Response, next: NextFunction)
             timestamp: new Date().toISOString(),
             status: 401,
             error: 'Unauthorized',
-            message: 'Formato de token inválido. Esperado: Bearer <token>',
+            mensagem: 'Formato de token inválido. Esperado: Bearer <token>',
         });
     }
 
@@ -54,7 +54,7 @@ export function autenticarToken(req: Request, res: Response, next: NextFunction)
             timestamp: new Date().toISOString(),
             status: 401,
             error: 'Unauthorized',
-            message: 'Token inválido'
+            mensagem: 'Token inválido'
         });
     }
 }

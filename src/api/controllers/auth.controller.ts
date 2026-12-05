@@ -35,7 +35,7 @@ export class AuthController {
                 return res.status(401).json({
                     timestamp: new Date().toISOString(),
                     status: 401,
-                    error: 'Unauthoried',
+                    error: 'Unauthorized',
                     mensagem: 'E-mail ou senha inválidos.'
                 });
             }
@@ -46,7 +46,7 @@ export class AuthController {
                 return res.status(401).json({
                     timestamp: new Date().toISOString(),
                     status: 401,
-                    error: 'Unauthoried',
+                    error: 'Unauthorized',
                     mensagem: 'E-mail ou senha inválidos.'
                 });
             }
@@ -92,9 +92,9 @@ export class AuthController {
             });
 
             if (usuarioExistente) {
-                return res.status(400).json({
+                return res.status(409).json({
                     timestamp: new Date().toISOString(),
-                    status: 400,
+                    status: 409,
                     error: 'Conflict',
                     mensagem: 'Já existe um usuário cadastrado com este e-mail.',
                 });

@@ -186,6 +186,14 @@ export class PedidoController {
     async processarPagamentoMock(req: Request, res: Response, next: NextFunction) {
         try {
             const pedidoId = Number(req.params.id);
+            if (isNaN(pedidoId)) {
+                return res.status(400).json({
+                    timestamp: new Date().toISOString(),
+                    status: 400,
+                    error: 'Bad Request',
+                    mensagem: 'ID do pedido inválido.',
+                });
+            }
             const { metodo, autorizar } = pagamentoMockSchema.parse(req.body);
 
             const pedido = await prisma.pedido.findUnique({
@@ -330,6 +338,14 @@ export class PedidoController {
     async consultarPorId(req: Request, res: Response, next: NextFunction) {
         try {
             const id = Number(req.params.id);
+            if (isNaN(id)) {
+                return res.status(400).json({
+                    timestamp: new Date().toISOString(),
+                    status: 400,
+                    error: 'Bad Request',
+                    mensagem: 'ID do pedido inválido.',
+                });
+            }
 
             const pedido = await prisma.pedido.findUnique({
                 where: { id },
@@ -343,6 +359,7 @@ export class PedidoController {
                     unidade: true,
                 },
             });
+
 
             if (!pedido) {
                 return res.status(404).json({
@@ -364,6 +381,14 @@ export class PedidoController {
         try {
             const { status } = atualizarStatusSchema.parse(req.body);
             const id = Number(req.params.id);
+            if (isNaN(id)) {
+                return res.status(400).json({
+                    timestamp: new Date().toISOString(),
+                    status: 400,
+                    error: 'Bad Request',
+                    mensagem: 'ID do pedido inválido.',
+                });
+            }
 
             const pedido = await prisma.pedido.findUnique({
                 where: { id },

@@ -6,6 +6,8 @@ import { estoqueRoutes } from './api/routes/estoque.routes';
 import { unidadeRoutes } from './api/routes/unidade.routes';
 import { produtoRoutes } from './api/routes/produto.routes';
 import { pedidoRoutes } from './api/routes/pedido.routes';
+import swaggerUi from 'swagger-ui-express';
+import { swaggerDocument } from './api/docs/swagger';
 
 const app = express();
 
@@ -30,6 +32,7 @@ app.use(unidadeRoutes);
 app.use(produtoRoutes);
 app.use(estoqueRoutes);
 app.use(pedidoRoutes);
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
 // Middleware global de erros (SEMPRE após todas as rotas)
 app.use(tratadorErros);

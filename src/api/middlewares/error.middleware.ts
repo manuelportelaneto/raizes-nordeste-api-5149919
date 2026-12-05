@@ -15,7 +15,7 @@ export function tratadorErros(
             timestamp,
             status: 400,
             error: 'Bad Request',
-            message: 'Falha na validação dos dados enviados.',
+            mensagem: 'Falha na validação dos dados enviados.',
             detalhes: erro.issues.map((e) => ({
                 campo: e.path.join('.'),
                 mensagem: e.message,
@@ -30,6 +30,6 @@ export function tratadorErros(
         timestamp,
         status: 500,
         error: 'Internal Server Error',
-        mensagem: erro.message || 'Erro inesperado no servidor.',
+        mensagem: 'Ocorreu um erro interno no servidor.',
     });
 }
